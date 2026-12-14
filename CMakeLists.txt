@@ -25,7 +25,18 @@ include_directories(/usr/include/pipewire-0.3 /usr/include/spa-0.2)
 add_executable(vumz ${SOURCES})
 
 # Link libraries
-target_link_libraries(vumz m ncursesw pipewire-0.3)
+#target_link_libraries(vumz m ncursesw pipewire-0.3)
+#set(CURSES_NEED_WIDE TRUE)
+find_package(Curses REQUIRED)
+
+target_include_directories(vumz PRIVATE ${CURSES_INCLUDE_DIRS})
+
+target_link_libraries(vumz PRIVATE
+    m
+    ${CURSES_LIBRARIES}
+    tinfow
+    pipewire-0.3
+)
 
 # Installation rules
 install(TARGETS vumz RUNTIME DESTINATION /usr/local/bin)
@@ -45,3 +56,6 @@ add_custom_command(TARGET uninstall
     COMMAND echo "Vumz was succesfully uninstalled"
 )
 
+
+#target_include_directories(vumz PRIVATE ${CURSES_INCLUDE_DIRS})
+#target_link_libraries(vumz PRIVATE ${CURSES_LIBRARIES})
