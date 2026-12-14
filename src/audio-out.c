@@ -337,7 +337,7 @@ void draw_vumeter_data(const struct audio_data *audio)
     mvprintw(
         6,
         2,
-        "Attack: instant   Release: 220 ms"
+        "Attack: instant   Release: 200 ms"
     );
 
     /*
